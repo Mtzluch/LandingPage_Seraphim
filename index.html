@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seraphim</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: #fff;
+      line-height: 1.6;
+      padding-top: 120px;
+    }
+
+    header {
+     box-shadow: 3px 1px 10px 5px rgb(255, 174, 0);
+     border-radius: 0 0 10px 10px;
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     background-color: #330000;
+     padding: 5px 40px;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     flex-wrap: wrap;
+     z-index: 1000;
+    }
+
+    #headerCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none; /* garante que o canvas não bloqueia cliques */
+}
+
+header > *:not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+
+    .logo img {
+      height: 100px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+        box-shadow: 3px 1px 10px 5px black;
+      background: linear-gradient(to bottom, #f7a300, #b85800);
+      color: #000;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: linear-gradient(to bottom, #ffc23a, #8f4600);
+    }
+
+    .hero-quote {
+      text-align: center;
+      margin: 40px 20px;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+
+    .section {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .section-content {
+      max-width: 700px;
+    }
+
+    .who-i-am {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .what-i-offer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .what-i-offer .section-content {
+      text-align: right;
+    }
+
+    ul {
+      margin-top: 10px;
+      margin-left: 20px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .section {
+        padding: 20px 10px;
+      }
+
+      .what-i-offer, .who-i-am {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .what-i-offer .section-content {
+        text-align: left;
+      }
+    }
+    .fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#codeRain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}
+
+
+  </style>
+  <link rel="stylesheet" href="base.css">
+</head>
+<body>
+    <canvas id="codeRain"></canvas>
+  <header>
+    <canvas id="headerCanvas"></canvas>
+
+    <div class="logo">
+      <img id="sera" src="IMGS/logo.png" alt="Logo Seraphim">
+    </div>
+    <nav>
+      <a href="#informacoes">Informações</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="contatos.html">Contatos</a>
+    </nav>
+  </header>
+
+  <div class="hero-quote">
+    “Não apenas soluciono problemas. Elevo seu negócio até os céus.”
+  </div>
+
+  <section  class="section who-i-am" id="informacoes">
+    <div class="section-title">Quem Sou</div>
+    <div class="section-content">
+      <p>Seraphim.<br>
+      Engenheiro de Software, estrategista digital e arquiteto de soluções inteligentes.<br><br>
+      Desde cedo, encontrei na programação e no marketing não apenas ferramentas, mas armas — para transformar ideias em sistemas funcionais, e marcas em potências.<br>
+      Atuo conectando tecnologia e crescimento: desenvolvo plataformas web, automatizo processos e crio estratégias de marketing com precisão cirúrgica.<br>
+      Empresas me procuram quando precisam evoluir, escalar ou sair do comum. Eu não apenas corrijo — eu transformo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section what-i-offer" id="projetos">
+    <div class="section-title">O Que Ofereço</div>
+    <div class="section-content">
+      <p>Minha atuação vai além do código e da estética — entrego soluções que conectam tecnologia, automação e crescimento real.<br>
+      Elevo sua empresa até os céus, conduzindo-a a um novo nível de eficiência, presença e resultado.</p>
+      <ul>
+        <strong>Desenvolvimento Web Personalizado</strong><br>Criação de sites, sistemas e plataformas sob medida, com foco em performance, escalabilidade e experiência do usuário.<br>
+        <strong>Automação Inteligente</strong><br>Identifico gargalos e implemento rotinas automatizadas que reduzem custos, otimizam o tempo e aumentam a eficiência operacional.<br>
+        <strong>Marketing Estratégico</strong><br>Do branding ao tráfego pago: analiso, reposiciono e executo estratégias que tiram marcas da invisibilidade e as colocam em movimento.<br>
+        <strong>Consultoria & Diagnóstico Digital</strong><br>Mapeio pontos cegos, proponho soluções sob medida e conduzo sua presença digital rumo à excelência.
+      </ul>
+    </div>
+  </section>
+
+  <!-- DEPONENTES -->
+<section class="section fade-in" id="depoimentos">
+  <div class="section-title">Depoimentos</div>
+  <div class="section-content">
+    <p>"Seraphim é direto. Soluciona com precisão. Não entrega só código, entrega visão." <br>– Daniel D. luiz
+    <p>"Nossa operação virou outra com as automações dele. Controle, lucro e tempo livre." <br>– Luiza K.
+  </div>
+</section>
+
+<!-- CHAMADA PARA AÇÃO -->
+<section class="section fade-in" id="cta">
+  <div class="section-title">Pronto para crescer?</div>
+  <div class="section-content">
+    <p>Quer mais controle, autoridade e resultado no seu negócio digital?</p>
+    <p><strong>Seraphim executa. Fim.</strong></p>
+    <a href="contatos.html"style="margin-top: 20px; display: inline-block; background: #f7a300; color: #000; padding: 12px 24px; font-weight: bold; border-radius: 5px; text-decoration: none;">Solicitar Diagnóstico</a>
+  </div>
+</section>
+
+  <section class="section" id="contatos">
+    <div class="section-title"></div>
+    <div class="section-content">
+      <p>“Ou você evolui... ou será substituído por quem teve coragem de mudar.”</p>
+    </div>
+  </section>
+
+  <!--script-->
+    <script>
+  // ANIMAÇÃO DE TEXTO COM INTERSECTION OBSERVER (mantém seu efeito fade-in)
+  const fadeElements = document.querySelectorAll('.fade-in');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.5
+  });
+
+  fadeElements.forEach(el => observer.observe(el));
+
+  // ========================
+  // CANVAS CODE RAIN
+  // ========================
+
+  const canvas = document.getElementById("codeRain");
+  const ctx = canvas.getContext("2d");
+
+  // Ajusta o canvas para ocupar a tela inteira
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // Caracteres que vão cair
+  const letters = "01abcdefghijklmnopqrstuvwxyz<>/{}[]()".split("");
+  const fontSize = 16;
+  const columns = Math.floor(canvas.width / fontSize);
+
+  // Array que controla a posição de cada "gota"
+  const drops = Array(columns).fill(1);
+
+  // Função que desenha os caracteres
+  function draw() {
+    // Fundo preto semi-transparente para criar efeito de "rastro"
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Cor e fonte das letras
+    ctx.fillStyle = "#4e0000";
+    ctx.font = fontSize + "px monospace";
+
+    // Desenha cada letra
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      // Reset da gota aleatoriamente
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+
+      drops[i]++;
+    }
+  }
+
+  // Chama a função repetidamente
+  setInterval(draw, 33);
+
+  // Ajusta canvas se a janela for redimensionada
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const headerCanvas = document.getElementById("headerCanvas");
+const hctx = headerCanvas.getContext("2d");
+
+function resizeHeaderCanvas() {
+  headerCanvas.width = headerCanvas.offsetWidth;
+  headerCanvas.height = headerCanvas.offsetHeight;
+}
+resizeHeaderCanvas();
+window.addEventListener("resize", resizeHeaderCanvas);
+
+let particles = [];
+
+for (let i = 0; i < 40; i++) {
+  particles.push({
+    x: Math.random() * headerCanvas.width,
+    y: Math.random() * headerCanvas.height,
+    radius: Math.random() * 1.5 + 0.5,
+    speedY: Math.random() * 0.3 + 0.1,
+    opacity: Math.random() * 0.5 + 0.3
+  });
+}
+
+function animateHeaderParticles() {
+  hctx.clearRect(0, 0, headerCanvas.width, headerCanvas.height);
+
+  particles.forEach(p => {
+    hctx.beginPath();
+    hctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    hctx.fillStyle = `rgba(255, 215, 0, ${p.opacity})`; // dourado suave
+    hctx.fill();
+
+    p.y += p.speedY;
+    if (p.y > headerCanvas.height) {
+      p.y = 0;
+      p.x = Math.random() * headerCanvas.width;
+    }
+  });
+
+  requestAnimationFrame(animateHeaderParticles);
+}
+
+animateHeaderParticles();
+
+</script>
+
+
+
+</body>
+</html>
